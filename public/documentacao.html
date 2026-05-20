@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentação — Vendas Internas Rogga</title>
+<style>
+  :root {
+    --red: #c0392b;
+    --red-light: #fadbd8;
+    --dark: #1a1a2e;
+    --gray: #4a4a4a;
+    --gray-light: #f5f5f5;
+    --gray-mid: #e0e0e0;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --border: #d0d0d0;
+    --accent: #2c3e50;
+    --green: #1e8449;
+    --blue: #1a5276;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--gray);
+    background: #fff;
+  }
+
+  /* ─── CAPA ─────────────────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent) 0%, #0f2027 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover-logo {
+    width: 72px; height: 72px;
+    background: var(--red);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 32px;
+    font-size: 32px;
+  }
+  .cover h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .cover h2 { font-size: 18px; font-weight: 400; opacity: 0.7; margin-bottom: 40px; }
+  .cover-meta { font-size: 13px; opacity: 0.5; margin-top: 60px; }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 12px;
+    margin: 4px;
+  }
+
+  /* ─── LAYOUT ────────────────────────────────────────── */
+  .container { max-width: 860px; margin: 0 auto; padding: 48px 40px; }
+
+  /* ─── ÍNDICE ────────────────────────────────────────── */
+  .toc { page-break-after: always; }
+  .toc h2 { font-size: 22px; color: var(--accent); border-bottom: 3px solid var(--red); padding-bottom: 10px; margin-bottom: 28px; }
+  .toc ol { padding-left: 20px; }
+  .toc > ol > li { font-weight: 600; font-size: 14px; margin-bottom: 8px; color: var(--accent); }
+  .toc > ol > li > ol { font-weight: 400; font-size: 13px; color: var(--gray); margin-top: 4px; }
+  .toc li { margin-bottom: 3px; }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc a:hover { color: var(--red); }
+
+  /* ─── SEÇÕES ────────────────────────────────────────── */
+  .section { margin-bottom: 56px; }
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+    border-left: 5px solid var(--red);
+    padding-left: 16px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+  .subsection-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-subsection-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--accent); }
+
+  /* ─── CÓDIGO ─────────────────────────────────────────── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 10px;
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 14px 0 20px;
+    border: 1px solid #313244;
+  }
+  code {
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 12px;
+    background: var(--gray-light);
+    color: var(--red);
+    border-radius: 4px;
+    padding: 1px 6px;
+    border: 1px solid var(--gray-mid);
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  /* Syntax colors */
+  .kw { color: #cba6f7; }
+  .fn { color: #89b4fa; }
+  .st { color: #a6e3a1; }
+  .cm { color: #6c7086; font-style: italic; }
+  .nu { color: #fab387; }
+  .cl { color: #f38ba8; }
+  .at { color: #f9e2af; }
+
+  /* ─── CARDS / BOXES ──────────────────────────────────── */
+  .box {
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-left: 4px solid var(--red);
+    background: var(--red-light);
+    font-size: 13px;
+  }
+  .box.blue { border-color: var(--blue); background: #d6eaf8; }
+  .box.green { border-color: var(--green); background: #d5f5e3; }
+  .box.gray { border-color: #888; background: var(--gray-light); }
+  .box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ─── TABELAS ────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 13px;
+  }
+  th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: var(--gray-light); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ─── DIAGRAMA ───────────────────────────────────────── */
+  .diagram {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+    border-radius: 10px;
+    padding: 24px;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+    margin: 16px 0 24px;
+    overflow-x: auto;
+  }
+
+  /* ─── BADGES ─────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .badge-red { background: var(--red); color: #fff; }
+  .badge-blue { background: var(--blue); color: #fff; }
+  .badge-green { background: var(--green); color: #fff; }
+  .badge-gray { background: #888; color: #fff; }
+
+  /* ─── SEPARADORES ────────────────────────────────────── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .page-break { page-break-before: always; }
+
+  /* ─── IMPRESSÃO ──────────────────────────────────────── */
+  @media print {
+    body { font-size: 11.5px; }
+    .cover { min-height: 100vh; }
+    pre { font-size: 10.5px; }
+    .section-title { font-size: 20px; }
+    .subsection-title { font-size: 15px; }
+    a { color: inherit; }
+    pre { page-break-inside: avoid; }
+    .subsection-title, .sub-subsection-title { page-break-after: avoid; }
+    h1, h2, h3 { page-break-after: avoid; }
+  }
+
+  /* ─── HEADER DE ARQUIVO ───────────────────────────────── */
+  .file-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #16213e;
+    color: #a6adc8;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-family: monospace;
+    margin-bottom: -1px;
+    border: 1px solid #313244;
+  }
+  .file-header span { color: #89b4fa; }
+  .file-header + pre { border-radius: 0 0 10px 10px; margin-top: 0; }
+
+  .numbered-list { counter-reset: item; padding-left: 0; list-style: none; }
+  .numbered-list li { counter-increment: item; padding-left: 28px; position: relative; margin-bottom: 8px; }
+  .numbered-list li::before {
+    content: counter(item);
+    position: absolute; left: 0;
+    background: var(--red); color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    top: 2px;
+  }
+
+  /* ─── FLUXO ──────────────────────────────────────────── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .flow-step {
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .flow-arrow { color: var(--red); font-size: 16px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ CAPA ═══════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">📦</div>
+  <h1>Vendas Internas Rogga</h1>
+  <h2>Documentação Técnica Completa do Sistema</h2>
+  <div>
+    <span class="cover-badge">Laravel 13</span>
+    <span class="cover-badge">Livewire 4</span>
+    <span class="cover-badge">Tailwind CSS 4</span>
+    <span class="cover-badge">Alpine.js 3</span>
+    <span class="cover-badge">MySQL</span>
+    <span class="cover-badge">PHP 8.3</span>
+  </div>
+  <div class="cover-meta">
+    Gerado em 20/05/2026 · Versão MVP 1.0<br>
+    Sistema de venda interna de equipamentos corporativos
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════ ÍNDICE ═══════════════════════════════════════ -->
+<div class="toc">
+  <h2>Sumário</h2>
+  <ol>
+    <li><a href="#s1">Visão Geral do Sistema</a>
+      <ol>
+        <li>Objetivo e contexto</li>
+        <li>URLs e acesso</li>
+        <li>Credenciais</li>
+      </ol>
+    </li>
+    <li><a href="#s2">Stack Tecnológica</a>
+      <ol>
+        <li>Dependências PHP (Composer)</li>
+        <li>Dependências JavaScript (NPM)</li>
+        <li>Por que cada tecnologia</li>
+      </ol>
+    </li>
+    <li><a href="#s3">Estrutura de Diretórios</a></li>
+    <li><a href="#s4">Banco de Dados</a>
+      <ol>
+        <li>Diagrama de relacionamentos</li>
+        <li>Tabelas e colunas</li>
+        <li>Migrations</li>
+        <li>Seeders</li>
+      </ol>
+    </li>
+    <li><a href="#s5">Models (Eloquent)</a>
+      <ol>
+        <li>Category</li>
+        <li>Equipment</li>
+        <li>EquipmentImage</li>
+        <li>PurchaseIntent</li>
+      </ol>
+    </li>
+    <li><a href="#s6">Rotas (web.php)</a></li>
+    <li><a href="#s7">Autenticação Administrativa</a>
+      <ol>
+        <li>Middleware AdminAuth</li>
+        <li>Controller AdminAuthController</li>
+        <li>Fluxo de login/logout</li>
+      </ol>
+    </li>
+    <li><a href="#s8">Componentes Livewire</a>
+      <ol>
+        <li>EquipmentCatalog</li>
+        <li>PurchaseIntentForm</li>
+        <li>Admin\EquipmentManager</li>
+        <li>Admin\PurchaseIntentList</li>
+      </ol>
+    </li>
+    <li><a href="#s9">Views e Layout</a>
+      <ol>
+        <li>Layout base</li>
+        <li>Páginas públicas</li>
+        <li>Páginas administrativas</li>
+      </ol>
+    </li>
+    <li><a href="#s10">Funcionalidades Especiais</a>
+      <ol>
+        <li>Carrossel de imagens (Alpine.js)</li>
+        <li>Modo escuro (Dark Mode)</li>
+        <li>Upload de múltiplas imagens</li>
+        <li>Identidade visual (tema vermelho)</li>
+      </ol>
+    </li>
+    <li><a href="#s11">Configuração e Ambiente</a></li>
+    <li><a href="#s12">Comandos de Operação</a></li>
+    <li><a href="#s13">Evolução Futura</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════ S1 ═══════════════════════════════════════ -->
+<div id="s1" class="section page-break">
+  <h2 class="section-title">1. Visão Geral do Sistema</h2>
+
+  <p>O <strong>Vendas Internas Rogga</strong> é um portal web desenvolvido para gerenciar a venda de equipamentos corporativos usados entre os colaboradores da empresa. Quando a empresa aposenta máquinas, dispositivos ou periféricos, este sistema permite cadastrá-los com fotos e descrições detalhadas para que os funcionários possam manifestar interesse de compra.</p>
+
+  <h3 class="subsection-title">1.1 Funcionalidades do MVP</h3>
+  <ul class="numbered-list">
+    <li><strong>Catálogo público</strong> — grade responsiva de equipamentos com carrossel de fotos, busca e filtros por categoria e status. Qualquer pessoa com acesso à URL pode navegar.</li>
+    <li><strong>Página de detalhes</strong> — visualização completa do equipamento com galeria de imagens, descrição, características técnicas e formulário de interesse de compra.</li>
+    <li><strong>Intenção de compra</strong> — formulário para o colaborador registrar nome, e-mail, telefone e observação. A solicitação fica registrada para o administrador acompanhar.</li>
+    <li><strong>Painel administrativo protegido</strong> — CRUD completo de equipamentos (cadastrar, editar, desativar) com upload de múltiplas imagens. Acesso restrito por senha.</li>
+    <li><strong>Gestão de intenções</strong> — tela administrativa para visualizar todas as solicitações e atualizar seus status (nova → em análise → aprovada → concluída).</li>
+    <li><strong>Modo escuro</strong> — alternância claro/escuro com persistência em localStorage.</li>
+  </ul>
+
+  <h3 class="subsection-title">1.2 URLs de Acesso</h3>
+  <table>
+    <tr><th>URL</th><th>Descrição</th><th>Proteção</th></tr>
+    <tr><td><code>http://localhost:8000/</code></td><td>Catálogo de equipamentos</td><td>Pública</td></tr>
+    <tr><td><code>http://localhost:8000/equipamentos/{slug}</code></td><td>Detalhe do equipamento</td><td>Pública</td></tr>
+    <tr><td><code>http://localhost:8000/admin/login</code></td><td>Login administrativo</td><td>Pública</td></tr>
+    <tr><td><code>http://localhost:8000/admin/equipamentos</code></td><td>Gerenciar equipamentos</td><td>Requer login admin</td></tr>
+    <tr><td><code>http://localhost:8000/admin/intencoes-de-compra</code></td><td>Ver solicitações</td><td>Requer login admin</td></tr>
+  </table>
+
+  <h3 class="subsection-title">1.3 Credenciais e Configurações Críticas</h3>
+  <div class="box">
+    <strong>⚠️ Senha do painel administrativo</strong>
+    Definida no arquivo <code>.env</code> na variável <code>ADMIN_PASSWORD=rogga@2024</code>. Troque antes de usar em produção. Esta é uma proteção de MVP — não é um sistema de usuários completo.
+  </div>
+
+  <table>
+    <tr><th>Configuração</th><th>Valor</th><th>Onde fica</th></tr>
+    <tr><td>Senha admin</td><td><code>rogga@2024</code></td><td><code>.env → ADMIN_PASSWORD</code></td></tr>
+    <tr><td>Banco de dados</td><td>MySQL — <code>vendas_internas_rogga</code></td><td><code>.env → DB_*</code></td></tr>
+    <tr><td>Storage de imagens</td><td><code>storage/app/public</code></td><td>Symlink via <code>php artisan storage:link</code></td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════ S2 ═══════════════════════════════════════ -->
+<div id="s2" class="section page-break">
+  <h2 class="section-title">2. Stack Tecnológica</h2>
+
+  <h3 class="subsection-title">2.1 Dependências PHP</h3>
+  <table>
+    <tr><th>Pacote</th><th>Versão</th><th>Papel no projeto</th></tr>
+    <tr><td><strong>PHP</strong></td><td>8.3+</td><td>Linguagem base. Usa recursos modernos: match expressions, propriedades tipadas, named arguments.</td></tr>
+    <tr><td><strong>laravel/framework</strong></td><td>^13.8</td><td>Framework MVC. Fornece Eloquent ORM, sistema de rotas, middleware, validação, sessão, storage e todo o scaffolding da aplicação.</td></tr>
+    <tr><td><strong>livewire/livewire</strong></td><td>^4.3</td><td>Biblioteca de componentes reativos full-stack. Permite criar interfaces dinâmicas sem escrever JavaScript, usando PHP puro para lógica. Inclui Alpine.js 3 embutido.</td></tr>
+    <tr><td><strong>laravel/tinker</strong></td><td>^3.0</td><td>REPL interativo para testar código no terminal (<code>php artisan tinker</code>).</td></tr>
+  </table>
+
+  <h3 class="subsection-title">2.2 Dependências JavaScript</h3>
+  <table>
+    <tr><th>Pacote</th><th>Versão</th><th>Papel no projeto</th></tr>
+    <tr><td><strong>tailwindcss</strong></td><td>^4.3.0</td><td>Framework CSS utility-first. Todo o estilo da aplicação é feito com classes utilitárias. Sem CSS customizado além da configuração base.</td></tr>
+    <tr><td><strong>@tailwindcss/vite</strong></td><td>^4.3.0</td><td>Plugin do Vite para integrar Tailwind CSS 4 diretamente no pipeline de build.</td></tr>
+    <tr><td><strong>laravel-vite-plugin</strong></td><td>^3.1</td><td>Integração oficial Laravel + Vite. Gerencia hot reload, hashing de assets e injeção via diretiva <code>@vite()</code>.</td></tr>
+    <tr><td><strong>vite</strong></td><td>^8.0.0</td><td>Bundler de assets modernos. Compila CSS e JS, gera hashes para cache busting, serve hot reload em desenvolvimento.</td></tr>
+    <tr><td><strong>Alpine.js 3</strong></td><td>embutido no Livewire</td><td>Framework JS minimalista. Usado nos carrosséis de imagens e no toggle de dark mode. Não requer instalação separada — o Livewire 4 inclui.</td></tr>
+  </table>
+
+  <h3 class="subsection-title">2.3 Por Que Cada Tecnologia Foi Escolhida</h3>
+  <div class="box blue">
+    <strong>Laravel + Livewire</strong>
+    Em vez de construir uma API + frontend separado (React/Vue), o Livewire permite criar interfaces reativas mantendo o código no servidor. Isso acelera o desenvolvimento de MVP significativamente, reduz a complexidade e mantém tudo em um único projeto PHP.
+  </div>
+  <div class="box green">
+    <strong>Tailwind CSS 4</strong>
+    Em vez de CSS customizado ou Bootstrap, Tailwind permite estilizar diretamente nas classes HTML. O resultado é consistente, sem conflitos de especificidade e fácil de ajustar. A versão 4 usa uma configuração nova baseada em CSS (<code>@import "tailwindcss"</code> + <code>@custom-variant</code>) sem necessitar de arquivo <code>tailwind.config.js</code>.
+  </div>
+  <div class="box">
+    <strong>Alpine.js (embutido no Livewire)</strong>
+    Para funcionalidades puramente front-end sem comunicação com servidor (como avançar slide no carrossel ou alternar dark/light), o Alpine.js é ideal. Como já vem incluso no Livewire, não há nenhum pacote extra para instalar.
+  </div>
+  <div class="box gray">
+    <strong>MySQL</strong>
+    Banco relacional padrão do mercado, compatível com phpMyAdmin para gestão visual. Suporta transactions, foreign keys e índices necessários para o sistema.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ S3 ═══════════════════════════════════════ -->
+<div id="s3" class="section page-break">
+  <h2 class="section-title">3. Estrutura de Diretórios</h2>
+
+  <p>O projeto segue rigorosamente a estrutura padrão do Laravel, sem diretórios customizados fora do framework:</p>
+
+<div class="diagram">vendas_internas_rogga/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   └── Admin/
+│   │   │       └── AdminAuthController.php   ← Login e logout do painel admin
+│   │   └── Middleware/
+│   │       └── AdminAuth.php                 ← Protege rotas /admin/*
+│   ├── Livewire/
+│   │   ├── Admin/
+│   │   │   ├── EquipmentManager.php          ← CRUD de equipamentos (admin)
+│   │   │   └── PurchaseIntentList.php        ← Lista de intenções (admin)
+│   │   ├── EquipmentCatalog.php              ← Catálogo público com busca/filtros
+│   │   └── PurchaseIntentForm.php            ← Formulário de interesse de compra
+│   ├── Models/
+│   │   ├── Category.php                      ← Categoria dos equipamentos
+│   │   ├── Equipment.php                     ← Equipamento (entidade principal)
+│   │   ├── EquipmentImage.php                ← Fotos adicionais do equipamento
+│   │   └── PurchaseIntent.php                ← Intenção de compra do colaborador
+│   └── Providers/
+│       └── AppServiceProvider.php            ← Configura paginação Tailwind
+├── bootstrap/
+│   └── app.php                               ← Registra middleware 'admin'
+├── config/
+│   └── (configurações padrão do Laravel)
+├── database/
+│   ├── migrations/
+│   │   ├── 0001_01_01_000000_create_users_table.php     (padrão Laravel)
+│   │   ├── 0001_01_01_000001_create_cache_table.php     (padrão Laravel)
+│   │   ├── 0001_01_01_000002_create_jobs_table.php      (padrão Laravel)
+│   │   ├── 2026_05_20_000001_create_categories_table.php
+│   │   ├── 2026_05_20_000002_create_equipment_table.php
+│   │   ├── 2026_05_20_000003_create_equipment_images_table.php
+│   │   └── 2026_05_20_000004_create_purchase_intents_table.php
+│   └── seeders/
+│       ├── DatabaseSeeder.php                ← Orquestra os seeders
+│       ├── CategorySeeder.php                ← 5 categorias oficiais
+│       └── EquipmentSeeder.php               ← 10 equipamentos de exemplo
+├── public/
+│   ├── build/                                ← Assets compilados (Vite)
+│   ├── storage → ../storage/app/public       ← Symlink para imagens
+│   └── documentacao.html                     ← Este arquivo
+├── resources/
+│   ├── css/
+│   │   └── app.css                           ← Import Tailwind + dark mode variant
+│   ├── js/
+│   │   └── app.js                            ← (vazio — Livewire injeta seu JS)
+│   └── views/
+│       ├── admin/
+│       │   ├── equipment.blade.php           ← Página admin: equipamentos
+│       │   ├── login.blade.php               ← Tela de login
+│       │   └── purchase-intents.blade.php    ← Página admin: intenções
+│       ├── layouts/
+│       │   └── app.blade.php                 ← Layout base do sistema
+│       ├── livewire/
+│       │   ├── admin/
+│       │   │   ├── equipment-manager.blade.php
+│       │   │   └── purchase-intent-list.blade.php
+│       │   ├── equipment-catalog.blade.php
+│       │   └── purchase-intent-form.blade.php
+│       └── pages/
+│           ├── catalog.blade.php             ← Página do catálogo público
+│           └── equipment-detail.blade.php    ← Página de detalhe do equipamento
+├── routes/
+│   └── web.php                               ← Todas as rotas HTTP
+├── storage/
+│   └── app/public/equipment/images/          ← Imagens enviadas pelo admin
+├── .env                                      ← Variáveis de ambiente
+├── bootstrap/app.php                         ← Configuração da aplicação
+├── composer.json                             ← Dependências PHP
+├── package.json                              ← Dependências JS
+└── vite.config.js                            ← Configuração do Vite</div>
+
+  <h3 class="subsection-title">Por que seguir a estrutura padrão do Laravel?</h3>
+  <p>A estrutura padrão do Laravel foi mantida intencionalmente, sem criar pastas customizadas fora do framework. Isso garante:</p>
+  <ul>
+    <li>Qualquer desenvolvedor Laravel consegue navegar no código sem aprender estrutura proprietária</li>
+    <li>Atualizações de framework são mais seguras</li>
+    <li>Ferramentas e pacotes funcionam sem configuração extra</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════ S4 ═══════════════════════════════════════ -->
+<div id="s4" class="section page-break">
+  <h2 class="section-title">4. Banco de Dados</h2>
+
+  <h3 class="subsection-title">4.1 Diagrama de Relacionamentos</h3>
+
+<div class="diagram">┌─────────────┐         ┌──────────────────────────────────────────────────┐
+│  categories │         │                    equipment                      │
+├─────────────┤         ├──────────────────────────────────────────────────┤
+│ id          │◄────┐   │ id                                                │
+│ name        │     │   │ category_id  ──────────────────────────────────┘ │
+│ slug        │     └───│ name                                              │
+│ created_at  │         │ slug            (único — usado na URL)            │
+│ updated_at  │         │ short_description                                 │
+└─────────────┘         │ description                                       │
+                        │ characteristics                                   │
+                        │ price                                             │
+                        │ status   [available|reserved|sold|inactive]       │
+                        │ main_image                                        │
+                        │ created_at / updated_at                           │
+                        └───────────┬──────────────────────────────────────┘
+                                    │ 1
+                          ┌─────────┴───────────────────┐
+                          │                             │
+                          │ N                           │ N
+             ┌────────────▼──────────┐   ┌─────────────▼──────────────────┐
+             │  equipment_images     │   │       purchase_intents          │
+             ├───────────────────────┤   ├────────────────────────────────┤
+             │ id                    │   │ id                              │
+             │ equipment_id          │   │ equipment_id                    │
+             │ image_path            │   │ buyer_name                      │
+             │ order                 │   │ buyer_email                     │
+             │ created_at/updated_at │   │ buyer_phone                     │
+             └───────────────────────┘   │ notes                           │
+                                         │ status  [new|analyzing|         │
+                                         │          approved|refused|      │
+                                         │          completed]             │
+                                         │ created_at / updated_at         │
+                                         └────────────────────────────────┘</div>
+
+  <h3 class="subsection-title">4.2 Detalhamento das Tabelas</h3>
+
+  <h4 class="sub-subsection-title">categories</h4>
+  <table>
+    <tr><th>Coluna</th><th>Tipo</th><th>Descrição</th></tr>
+    <tr><td><code>id</code></td><td>bigint auto_increment</td><td>Chave primária</td></tr>
+    <tr><td><code>name</code></td><td>varchar(255)</td><td>Nome da categoria. Ex: <em>Notebooks</em></td></tr>
+    <tr><td><code>slug</code></td><td>varchar(255) unique</td><td>Versão URL-amigável. Ex: <em>notebooks</em></td></tr>
+    <tr><td><code>created_at</code> / <code>updated_at</code></td><td>timestamp</td><td>Gerenciados automaticamente pelo Laravel</td></tr>
+  </table>
+
+  <p><strong>Categorias oficiais:</strong> Notebooks · Celulares · Desktops · Headsets · Tablets</p>
+
+  <h4 class="sub-subsection-title">equipment</h4>
+  <table>
+    <tr><th>Coluna</th><th>Tipo</th><th>Descrição</th></tr>
+    <tr><td><code>id</code></td><td>bigint auto_increment</td><td>Chave primária</td></tr>
+    <tr><td><code>category_id</code></td><td>bigint nullable FK</td><td>Referência a <code>categories.id</code>. Fica NULL se a categoria for excluída (<code>nullOnDelete</code>)</td></tr>
+    <tr><td><code>name</code></td><td>varchar(255)</td><td>Nome do equipamento</td></tr>
+    <tr><td><code>slug</code></td><td>varchar(255) unique</td><td>URL amigável gerada automaticamente a partir do nome. Ex: <em>notebook-dell-latitude-5420</em></td></tr>
+    <tr><td><code>short_description</code></td><td>varchar(255)</td><td>Resumo exibido nos cards do catálogo</td></tr>
+    <tr><td><code>description</code></td><td>text</td><td>Descrição completa — exibida na página de detalhes</td></tr>
+    <tr><td><code>characteristics</code></td><td>text nullable</td><td>Especificações técnicas em texto livre (uma por linha)</td></tr>
+    <tr><td><code>price</code></td><td>decimal(10,2)</td><td>Preço em reais. Limite de 10 dígitos com 2 casas decimais</td></tr>
+    <tr><td><code>status</code></td><td>enum</td><td><code>available</code> (padrão), <code>reserved</code>, <code>sold</code>, <code>inactive</code></td></tr>
+    <tr><td><code>main_image</code></td><td>varchar nullable</td><td>Caminho relativo da imagem principal. Ex: <em>equipment/images/abc.jpg</em></td></tr>
+  </table>
+
+  <div class="box gray">
+    <strong>Por que dois campos de imagem (main_image + equipment_images)?</strong>
+    O campo <code>main_image</code> na tabela <code>equipment</code> identifica a foto principal — exibida no card e como primeira imagem do detalhe. As imagens adicionais ficam em <code>equipment_images</code> como galeria. Isso permite exibir a imagem principal sem um JOIN desnecessário nas queries de listagem.
+  </div>
+
+  <h4 class="sub-subsection-title">equipment_images</h4>
+  <table>
+    <tr><th>Coluna</th><th>Tipo</th><th>Descrição</th></tr>
+    <tr><td><code>id</code></td><td>bigint auto_increment</td><td>Chave primária</td></tr>
+    <tr><td><code>equipment_id</code></td><td>bigint FK</td><td>Referência a <code>equipment.id</code>. Ao excluir o equipamento, imagens são removidas em cascata (<code>cascadeOnDelete</code>)</td></tr>
+    <tr><td><code>image_path</code></td><td>varchar(255)</td><td>Caminho relativo no storage público</td></tr>
+    <tr><td><code>order</code></td><td>int unsigned</td><td>Ordem de exibição no carrossel. Padrão 0. Ordenação crescente.</td></tr>
+  </table>
+
+  <h4 class="sub-subsection-title">purchase_intents</h4>
+  <table>
+    <tr><th>Coluna</th><th>Tipo</th><th>Descrição</th></tr>
+    <tr><td><code>id</code></td><td>bigint auto_increment</td><td>Chave primária</td></tr>
+    <tr><td><code>equipment_id</code></td><td>bigint FK</td><td>Equipamento de interesse. Em cascata ao excluir.</td></tr>
+    <tr><td><code>buyer_name</code></td><td>varchar(255)</td><td>Nome completo do colaborador interessado</td></tr>
+    <tr><td><code>buyer_email</code></td><td>varchar(255)</td><td>E-mail para contato</td></tr>
+    <tr><td><code>buyer_phone</code></td><td>varchar nullable</td><td>Telefone (opcional no formulário)</td></tr>
+    <tr><td><code>notes</code></td><td>text nullable</td><td>Observações livres do comprador</td></tr>
+    <tr><td><code>status</code></td><td>enum</td><td><code>new</code> (padrão) → <code>analyzing</code> → <code>approved</code>/<code>refused</code> → <code>completed</code></td></tr>
+  </table>
+
+  <h3 class="subsection-title">4.3 Migrations</h3>
+  <p>As migrations são scripts PHP que descrevem a estrutura do banco. O Laravel executa na ordem do timestamp no nome do arquivo. Para recriar o banco do zero:</p>
+
+<div class="file-header">📄 <span>database/migrations/2026_05_20_000001_create_categories_table.php</span></div>
+<pre><code><span class="kw">return new class extends</span> <span class="cl">Migration</span> {
+    <span class="kw">public function</span> <span class="fn">up</span>(): <span class="kw">void</span> {
+        <span class="cl">Schema</span>::<span class="fn">create</span>(<span class="st">'categories'</span>, <span class="kw">function</span> (<span class="cl">Blueprint</span> $table) {
+            $table-><span class="fn">id</span>();
+            $table-><span class="fn">string</span>(<span class="st">'name'</span>);
+            $table-><span class="fn">string</span>(<span class="st">'slug'</span>)-><span class="fn">unique</span>();
+            $table-><span class="fn">timestamps</span>();
+        });
+    }
+};</code></pre>
+
+<div class="file-header">📄 <span>database/migrations/2026_05_20_000002_create_equipment_table.php</span></div>
+<pre><code>$table-><span class="fn">id</span>();
+$table-><span class="fn">foreignId</span>(<span class="st">'category_id'</span>)-><span class="fn">nullable</span>()-><span class="fn">constrained</span>(<span class="st">'categories'</span>)-><span class="fn">nullOnDelete</span>();
+$table-><span class="fn">string</span>(<span class="st">'name'</span>);
+$table-><span class="fn">string</span>(<span class="st">'slug'</span>)-><span class="fn">unique</span>();            <span class="cm">// URL amigável</span>
+$table-><span class="fn">string</span>(<span class="st">'short_description'</span>);
+$table-><span class="fn">text</span>(<span class="st">'description'</span>);
+$table-><span class="fn">text</span>(<span class="st">'characteristics'</span>)-><span class="fn">nullable</span>();
+$table-><span class="fn">decimal</span>(<span class="st">'price'</span>, <span class="nu">10</span>, <span class="nu">2</span>);
+$table-><span class="fn">enum</span>(<span class="st">'status'</span>, [<span class="st">'available'</span>, <span class="st">'reserved'</span>, <span class="st">'sold'</span>, <span class="st">'inactive'</span>])-><span class="fn">default</span>(<span class="st">'available'</span>);
+$table-><span class="fn">string</span>(<span class="st">'main_image'</span>)-><span class="fn">nullable</span>();
+$table-><span class="fn">timestamps</span>();</code></pre>
+
+<div class="file-header">📄 <span>database/migrations/2026_05_20_000003_create_equipment_images_table.php</span></div>
+<pre><code>$table-><span class="fn">id</span>();
+$table-><span class="fn">foreignId</span>(<span class="st">'equipment_id'</span>)-><span class="fn">constrained</span>(<span class="st">'equipment'</span>)-><span class="fn">cascadeOnDelete</span>();
+$table-><span class="fn">string</span>(<span class="st">'image_path'</span>);
+$table-><span class="fn">unsignedInteger</span>(<span class="st">'order'</span>)-><span class="fn">default</span>(<span class="nu">0</span>);
+$table-><span class="fn">timestamps</span>();</code></pre>
+
+<div class="file-header">📄 <span>database/migrations/2026_05_20_000004_create_purchase_intents_table.php</span></div>
+<pre><code>$table-><span class="fn">id</span>();
+$table-><span class="fn">foreignId</span>(<span class="st">'equipment_id'</span>)-><span class="fn">constrained</span>(<span class="st">'equipment'</span>)-><span class="fn">cascadeOnDelete</span>();
+$table-><span class="fn">string</span>(<span class="st">'buyer_name'</span>);
+$table-><span class="fn">string</span>(<span class="st">'buyer_email'</span>);
+$table-><span class="fn">string</span>(<span class="st">'buyer_phone'</span>)-><span class="fn">nullable</span>();
+$table-><span class="fn">text</span>(<span class="st">'notes'</span>)-><span class="fn">nullable</span>();
+$table-><span class="fn">enum</span>(<span class="st">'status'</span>, [<span class="st">'new'</span>, <span class="st">'analyzing'</span>, <span class="st">'approved'</span>, <span class="st">'refused'</span>, <span class="st">'completed'</span>])-><span class="fn">default</span>(<span class="st">'new'</span>);
+$table-><span class="fn">timestamps</span>();</code></pre>
+
+  <h3 class="subsection-title">4.4 Seeders</h3>
+  <p>Os seeders populam o banco com dados de exemplo para desenvolvimento e testes. O <code>DatabaseSeeder</code> orquestra a ordem de execução:</p>
+
+<div class="file-header">📄 <span>database/seeders/DatabaseSeeder.php</span></div>
+<pre><code><span class="kw">public function</span> <span class="fn">run</span>(): <span class="kw">void</span> {
+    $this-><span class="fn">call</span>([
+        <span class="cl">CategorySeeder</span>::<span class="kw">class</span>,  <span class="cm">// 1º: cria as 5 categorias</span>
+        <span class="cl">EquipmentSeeder</span>::<span class="kw">class</span>, <span class="cm">// 2º: cria 10 equipamentos (depende das categorias)</span>
+    ]);
+}</code></pre>
+
+  <div class="box blue">
+    <strong>Truncate com SET FOREIGN_KEY_CHECKS=0</strong>
+    Os seeders usam <code>Category::truncate()</code> e <code>Equipment::truncate()</code> precedidos de <code>SET FOREIGN_KEY_CHECKS=0</code>. Isso desabilita temporariamente as verificações de chave estrangeira no MySQL, permitindo truncar tabelas que possuem dependências. É reabilitado imediatamente após o truncate. Usado apenas em ambiente de desenvolvimento.
+  </div>
+
+  <p>O <code>CategorySeeder</code> define as 5 categorias oficiais como constante da classe:</p>
+<pre><code><span class="kw">public const</span> <span class="at">CATEGORIES</span> = [<span class="st">'Notebooks'</span>, <span class="st">'Celulares'</span>, <span class="st">'Desktops'</span>, <span class="st">'Headsets'</span>, <span class="st">'Tablets'</span>];</code></pre>
+
+  <p>O <code>EquipmentSeeder</code> cria 10 equipamentos distribuídos entre as 5 categorias, com descrições, características técnicas e preços realistas, para demonstração da interface.</p>
+</div>
+
+<!-- ═══════════════════════════════════════ S5 ═══════════════════════════════════════ -->
+<div id="s5" class="section page-break">
+  <h2 class="section-title">5. Models (Eloquent)</h2>
+
+  <p>Os Models do Laravel (Eloquent ORM) representam as tabelas do banco de dados como objetos PHP. Cada model encapsula os dados e os relacionamentos da sua entidade.</p>
+
+  <h3 class="subsection-title">5.1 Category</h3>
+  <p>Representa uma categoria de equipamentos. Contém apenas nome e slug. Os equipamentos pertencem a categorias.</p>
+
+<div class="file-header">📄 <span>app/Models/Category.php</span></div>
+<pre><code><span class="kw">class</span> <span class="cl">Category</span> <span class="kw">extends</span> <span class="cl">Model</span> {
+    <span class="kw">protected</span> $fillable = [<span class="st">'name'</span>, <span class="st">'slug'</span>];
+
+    <span class="kw">public function</span> <span class="fn">equipment</span>(): <span class="cl">HasMany</span> {
+        <span class="kw">return</span> $this-><span class="fn">hasMany</span>(<span class="cl">Equipment</span>::<span class="kw">class</span>);
+    }
+}</code></pre>
+
+  <h3 class="subsection-title">5.2 Equipment — Model principal</h3>
+  <p>É a entidade central do sistema. Possui relacionamentos com 3 outras tabelas e acessadores (getters) que calculam valores derivados como label de status e URL completa da imagem.</p>
+
+<div class="file-header">📄 <span>app/Models/Equipment.php</span></div>
+<pre><code><span class="kw">class</span> <span class="cl">Equipment</span> <span class="kw">extends</span> <span class="cl">Model</span> {
+
+    <span class="kw">protected</span> $fillable = [
+        <span class="st">'category_id'</span>, <span class="st">'name'</span>, <span class="st">'slug'</span>, <span class="st">'short_description'</span>,
+        <span class="st">'description'</span>, <span class="st">'characteristics'</span>, <span class="st">'price'</span>, <span class="st">'status'</span>, <span class="st">'main_image'</span>,
+    ];
+
+    <span class="cm">// Converte automaticamente o price para decimal com 2 casas ao ler</span>
+    <span class="kw">protected</span> $casts = [<span class="st">'price'</span> => <span class="st">'decimal:2'</span>];
+
+    <span class="cm">// ── Relacionamentos ────────────────────────────────────</span>
+    <span class="kw">public function</span> <span class="fn">category</span>(): <span class="cl">BelongsTo</span>    { <span class="kw">return</span> $this-><span class="fn">belongsTo</span>(<span class="cl">Category</span>::<span class="kw">class</span>); }
+    <span class="kw">public function</span> <span class="fn">images</span>(): <span class="cl">HasMany</span>        { <span class="kw">return</span> $this-><span class="fn">hasMany</span>(<span class="cl">EquipmentImage</span>::<span class="kw">class</span>)-><span class="fn">orderBy</span>(<span class="st">'order'</span>); }
+    <span class="kw">public function</span> <span class="fn">purchaseIntents</span>(): <span class="cl">HasMany</span>{ <span class="kw">return</span> $this-><span class="fn">hasMany</span>(<span class="cl">PurchaseIntent</span>::<span class="kw">class</span>); }
+
+    <span class="cm">// ── Acessadores ────────────────────────────────────────</span>
+    <span class="cm">// Converte status interno ('available') para texto exibível ('Disponível')</span>
+    <span class="kw">public function</span> <span class="fn">getStatusLabelAttribute</span>(): <span class="kw">string</span> {
+        <span class="kw">return match</span>($this->status) {
+            <span class="st">'available'</span> => <span class="st">'Disponível'</span>, <span class="st">'reserved'</span> => <span class="st">'Reservado'</span>,
+            <span class="st">'sold'</span>      => <span class="st">'Vendido'</span>,    <span class="st">'inactive'</span> => <span class="st">'Inativo'</span>,
+            <span class="kw">default</span>     => $this->status,
+        };
+    }
+
+    <span class="cm">// Retorna a URL pública completa da imagem principal, ou null</span>
+    <span class="kw">public function</span> <span class="fn">getMainImageUrlAttribute</span>(): ?<span class="kw">string</span> {
+        <span class="kw">return</span> $this->main_image ? <span class="fn">asset</span>(<span class="st">'storage/'</span> . $this->main_image) : <span class="kw">null</span>;
+    }
+}</code></pre>
+
+  <div class="box gray">
+    <strong>O que são Acessadores (Accessors)?</strong>
+    Métodos como <code>getStatusLabelAttribute()</code> são acessadores do Eloquent. Ao chamar <code>$equipment->status_label</code> no Blade, o Laravel converte automaticamente o snake_case para o nome do método camelCase (<code>getStatusLabelAttribute</code>). Isso evita lógica de apresentação nas views.
+  </div>
+
+  <h3 class="subsection-title">5.3 EquipmentImage</h3>
+  <p>Representa uma imagem adicional de um equipamento. A coluna <code>order</code> controla a sequência de exibição no carrossel.</p>
+
+<div class="file-header">📄 <span>app/Models/EquipmentImage.php</span></div>
+<pre><code><span class="kw">class</span> <span class="cl">EquipmentImage</span> <span class="kw">extends</span> <span class="cl">Model</span> {
+    <span class="kw">protected</span> $fillable = [<span class="st">'equipment_id'</span>, <span class="st">'image_path'</span>, <span class="st">'order'</span>];
+
+    <span class="kw">public function</span> <span class="fn">equipment</span>(): <span class="cl">BelongsTo</span> {
+        <span class="kw">return</span> $this-><span class="fn">belongsTo</span>(<span class="cl">Equipment</span>::<span class="kw">class</span>);
+    }
+
+    <span class="cm">// Retorna a URL pública completa da imagem: asset('storage/equipment/images/abc.jpg')</span>
+    <span class="kw">public function</span> <span class="fn">getImageUrlAttribute</span>(): <span class="kw">string</span> {
+        <span class="kw">return</span> <span class="fn">asset</span>(<span class="st">'storage/'</span> . $this->image_path);
+    }
+}</code></pre>
+
+  <h3 class="subsection-title">5.4 PurchaseIntent</h3>
+  <p>Registra a intenção de compra de um colaborador. O ciclo de vida do status segue o fluxo de aprovação interno.</p>
+
+<div class="file-header">📄 <span>app/Models/PurchaseIntent.php</span></div>
+<pre><code><span class="kw">class</span> <span class="cl">PurchaseIntent</span> <span class="kw">extends</span> <span class="cl">Model</span> {
+    <span class="kw">protected</span> $fillable = [
+        <span class="st">'equipment_id'</span>, <span class="st">'buyer_name'</span>, <span class="st">'buyer_email'</span>,
+        <span class="st">'buyer_phone'</span>, <span class="st">'notes'</span>, <span class="st">'status'</span>,
+    ];
+
+    <span class="kw">public function</span> <span class="fn">equipment</span>(): <span class="cl">BelongsTo</span> {
+        <span class="kw">return</span> $this-><span class="fn">belongsTo</span>(<span class="cl">Equipment</span>::<span class="kw">class</span>);
+    }
+
+    <span class="cm">// 'new' → 'Nova', 'analyzing' → 'Em Análise', etc.</span>
+    <span class="kw">public function</span> <span class="fn">getStatusLabelAttribute</span>(): <span class="kw">string</span> { ... }
+}</code></pre>
+
+  <p><strong>Ciclo de vida do status de uma intenção de compra:</strong></p>
+  <div class="flow">
+    <span class="flow-step">new — Nova</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">analyzing — Em Análise</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">approved — Aprovada</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">completed — Concluída</span>
+  </div>
+  <div class="flow">
+    <span style="color:#888">ou</span>
+    <span class="flow-step" style="background:#c0392b">refused — Recusada</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ S6 ═══════════════════════════════════════ -->
+<div id="s6" class="section">
+  <h2 class="section-title">6. Rotas (web.php)</h2>
+
+  <p>Todas as rotas HTTP da aplicação ficam em <code>routes/web.php</code>. O arquivo está organizado em 3 grupos:</p>
+
+<div class="file-header">📄 <span>routes/web.php</span></div>
+<pre><code><span class="cm">// ── Catálogo público (sem proteção) ────────────────────────────────────────</span>
+<span class="cl">Route</span>::<span class="fn">get</span>(<span class="st">'/'</span>, <span class="kw">fn</span>() => <span class="fn">view</span>(<span class="st">'pages.catalog'</span>))-><span class="fn">name</span>(<span class="st">'catalog'</span>);
+
+<span class="cl">Route</span>::<span class="fn">get</span>(<span class="st">'/equipamentos/{slug}'</span>, <span class="kw">function</span>(<span class="kw">string</span> $slug) {
+    $equipment = <span class="cl">Equipment</span>::<span class="fn">with</span>([<span class="st">'images'</span>, <span class="st">'category'</span>])
+        -><span class="fn">where</span>(<span class="st">'slug'</span>, $slug)-><span class="fn">firstOrFail</span>();
+    <span class="kw">return</span> <span class="fn">view</span>(<span class="st">'pages.equipment-detail'</span>, <span class="fn">compact</span>(<span class="st">'equipment'</span>));
+})-><span class="fn">name</span>(<span class="st">'equipment.show'</span>);
+
+<span class="cm">// ── Admin: autenticação (sem middleware — acessíveis mesmo sem login) ───────</span>
+<span class="cl">Route</span>::<span class="fn">get</span>(<span class="st">'/admin/login'</span>,  [<span class="cl">AdminAuthController</span>::<span class="kw">class</span>, <span class="st">'showLogin'</span>])-><span class="fn">name</span>(<span class="st">'admin.login'</span>);
+<span class="cl">Route</span>::<span class="fn">post</span>(<span class="st">'/admin/login'</span>, [<span class="cl">AdminAuthController</span>::<span class="kw">class</span>, <span class="st">'login'</span>])-><span class="fn">name</span>(<span class="st">'admin.login.post'</span>);
+<span class="cl">Route</span>::<span class="fn">post</span>(<span class="st">'/admin/logout'</span>,[<span class="cl">AdminAuthController</span>::<span class="kw">class</span>, <span class="st">'logout'</span>])-><span class="fn">name</span>(<span class="st">'admin.logout'</span>);
+
+<span class="cm">// ── Admin: rotas protegidas pelo middleware 'admin' ─────────────────────────</span>
+<span class="cl">Route</span>::<span class="fn">prefix</span>(<span class="st">'admin'</span>)-><span class="fn">name</span>(<span class="st">'admin.'</span>)-><span class="fn">middleware</span>(<span class="st">'admin'</span>)-><span class="fn">group</span>(<span class="kw">function</span>() {
+    <span class="cl">Route</span>::<span class="fn">get</span>(<span class="st">'/equipamentos'</span>,       <span class="kw">fn</span>() => <span class="fn">view</span>(<span class="st">'admin.equipment'</span>))-><span class="fn">name</span>(<span class="st">'equipment'</span>);
+    <span class="cl">Route</span>::<span class="fn">get</span>(<span class="st">'/intencoes-de-compra'</span>, <span class="kw">fn</span>() => <span class="fn">view</span>(<span class="st">'admin.purchase-intents'</span>))-><span class="fn">name</span>(<span class="st">'purchase-intents'</span>);
+});</code></pre>
+
+  <h3 class="subsection-title">Como o middleware 'admin' é registrado</h3>
+  <p>O apelido <code>'admin'</code> é registrado em <code>bootstrap/app.php</code>:</p>
+
+<div class="file-header">📄 <span>bootstrap/app.php</span></div>
+<pre><code>-><span class="fn">withMiddleware</span>(<span class="kw">function</span>(<span class="cl">Middleware</span> $middleware): <span class="kw">void</span> {
+    $middleware-><span class="fn">alias</span>([
+        <span class="st">'admin'</span> => \<span class="cl">App\Http\Middleware\AdminAuth</span>::<span class="kw">class</span>,
+    ]);
+})</code></pre>
+
+  <p>Ao invés do antigo <code>app/Http/Kernel.php</code>, o Laravel 13 usa o método <code>withMiddleware</code> diretamente na configuração da aplicação.</p>
+
+  <div class="box blue">
+    <strong>Por que o logout usa POST e não GET?</strong>
+    O logout deve ser POST para se proteger de CSRF (Cross-Site Request Forgery). Se fosse um link GET (<code>&lt;a href="/admin/logout"&gt;</code>), qualquer página maliciosa poderia deslogar o usuário simplesmente incluindo uma tag <code>&lt;img src="..."&gt;</code> apontando para essa URL. O formulário POST com <code>@csrf</code> exige que a requisição venha da própria aplicação.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ S7 ═══════════════════════════════════════ -->
+<div id="s7" class="section page-break">
+  <h2 class="section-title">7. Autenticação Administrativa</h2>
+
+  <p>O sistema de autenticação do painel administrativo é intencional e propositalmente simples para o MVP. Não usa tabela de usuários — a senha fica no <code>.env</code>.</p>
+
+  <div class="box">
+    <strong>⚠️ Limitação do MVP</strong>
+    Esta autenticação é suficiente para um sistema interno. Para um ambiente com múltiplos administradores, perfis de acesso ou auditoria de ações, deve ser substituída por Laravel Breeze/Sanctum com tabela de usuários completa.
+  </div>
+
+  <h3 class="subsection-title">7.1 Middleware AdminAuth</h3>
+
+<div class="file-header">📄 <span>app/Http/Middleware/AdminAuth.php</span></div>
+<pre><code><span class="kw">class</span> <span class="cl">AdminAuth</span> {
+    <span class="kw">public function</span> <span class="fn">handle</span>(<span class="cl">Request</span> $request, <span class="cl">Closure</span> $next): <span class="cl">Response</span> {
+        <span class="kw">if</span> (!<span class="fn">session</span>(<span class="st">'admin_authenticated'</span>)) {
+            <span class="cm">// redirect()->guest() salva a URL atual para redirect()->intended() no login</span>
+            <span class="kw">return</span> <span class="fn">redirect</span>()-><span class="fn">guest</span>(<span class="fn">route</span>(<span class="st">'admin.login'</span>));
+        }
+        <span class="kw">return</span> $next($request);
+    }
+}</code></pre>
+
+  <p>O middleware verifica se a chave <code>admin_authenticated</code> existe na sessão Laravel. Se não existir, redireciona para a tela de login e salva a URL tentada (para redirecionar de volta após o login bem-sucedido).</p>
+
+  <h3 class="subsection-title">7.2 Controller AdminAuthController</h3>
+
+<div class="file-header">📄 <span>app/Http/Controllers/Admin/AdminAuthController.php</span></div>
+<pre><code><span class="kw">public function</span> <span class="fn">login</span>(<span class="cl">Request</span> $request) {
+    $request-><span class="fn">validate</span>([<span class="st">'password'</span> => <span class="st">'required|string'</span>]);
+
+    $adminPassword = <span class="fn">env</span>(<span class="st">'ADMIN_PASSWORD'</span>, <span class="st">''</span>);
+
+    <span class="cm">// hash_equals() compara as strings em tempo constante,</span>
+    <span class="cm">// protegendo contra ataques de timing (medir tempo de resposta para descobrir a senha)</span>
+    <span class="kw">if</span> (<span class="fn">empty</span>($adminPassword) || !<span class="fn">hash_equals</span>($adminPassword, $request-><span class="fn">input</span>(<span class="st">'password'</span>))) {
+        <span class="kw">return</span> <span class="fn">back</span>()-><span class="fn">withErrors</span>([<span class="st">'password'</span> => <span class="st">'Senha incorreta.'</span>]);
+    }
+
+    <span class="fn">session</span>([<span class="st">'admin_authenticated'</span> => <span class="kw">true</span>]);
+    <span class="kw">return</span> <span class="fn">redirect</span>()-><span class="fn">intended</span>(<span class="fn">route</span>(<span class="st">'admin.equipment'</span>));
+}
+
+<span class="kw">public function</span> <span class="fn">logout</span>(<span class="cl">Request</span> $request) {
+    <span class="fn">session</span>()-><span class="fn">forget</span>(<span class="st">'admin_authenticated'</span>);
+    <span class="kw">return</span> <span class="fn">redirect</span>()-><span class="fn">route</span>(<span class="st">'catalog'</span>);
+}</code></pre>
+
+  <div class="box blue">
+    <strong>Por que hash_equals() e não ==?</strong>
+    A comparação <code>$a == $b</code> em PHP pode ter tempo de execução variável — ela para de comparar no primeiro caractere diferente. Isso permite um ataque de timing: tentando muitas senhas e medindo o tempo de resposta, o atacante consegue descobrir quantos caracteres iniciais coincidem. <code>hash_equals()</code> garante tempo constante independente de onde a diferença está.
+  </div>
+
+  <h3 class="subsection-title">7.3 Fluxo Completo de Login</h3>
+  <div class="flow">
+    <span class="flow-step">GET /admin/equipamentos</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">Middleware AdminAuth</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">Sem sessão → redireciona</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">GET /admin/login</span>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <span class="flow-step">POST /admin/login</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">Valida senha (.env)</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">session('admin_authenticated') = true</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-step">Redireciona para destino</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ S8 ═══════════════════════════════════════ -->
+<div id="s8" class="section page-break">
+  <h2 class="section-title">8. Componentes Livewire</h2>
+
+  <p>Livewire é uma biblioteca que permite criar interfaces interativas mantendo toda a lógica em PHP, no servidor. Cada componente tem uma classe PHP (lógica) e um arquivo Blade (template). A comunicação entre browser e servidor acontece via AJAX transparente.</p>
+
+  <div class="box gray">
+    <strong>Como o Livewire funciona?</strong>
+    Quando o usuário interage com um elemento <code>wire:model</code> ou clica em um botão <code>wire:click</code>, o Livewire serializa o estado atual do componente, envia uma requisição AJAX para <code>/livewire-{hash}/update</code>, o Laravel executa o método PHP correspondente, e o Livewire atualiza apenas as partes do DOM que mudaram (usando morphdom).
+  </div>
+
+  <h3 class="subsection-title">8.1 EquipmentCatalog — Catálogo Público</h3>
+  <p>Exibe a grade de equipamentos com busca em tempo real e filtros. Renderizado na rota <code>/</code>.</p>
+
+  <table>
+    <tr><th>Propriedade Livewire</th><th>Tipo</th><th>Função</th></tr>
+    <tr><td><code>$search</code></td><td>string</td><td>Termo de busca (filtra por nome e descrição curta)</td></tr>
+    <tr><td><code>$categoryFilter</code></td><td>string</td><td>ID da categoria selecionada no filtro</td></tr>
+    <tr><td><code>$statusFilter</code></td><td>string (default: 'available')</td><td>Status do equipamento. Padrão: disponível</td></tr>
+  </table>
+
+<pre><code><span class="cm">// A query usa ->when() para aplicar filtros condicionalmente</span>
+<span class="cl">Equipment</span>::<span class="fn">query</span>()
+    -><span class="fn">with</span>([<span class="st">'category'</span>, <span class="st">'images'</span>])  <span class="cm">// eager loading evita N+1 queries</span>
+    -><span class="fn">when</span>($this->search,         <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'name'</span>, <span class="st">'like'</span>, <span class="st">"%{$this->search}%"</span>)
+                                        -><span class="fn">orWhere</span>(<span class="st">'short_description'</span>, <span class="st">'like'</span>, <span class="st">"%..."</span>))
+    -><span class="fn">when</span>($this->categoryFilter, <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'category_id'</span>, $this->categoryFilter))
+    -><span class="fn">when</span>($this->statusFilter,   <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'status'</span>, $this->statusFilter))
+    -><span class="fn">latest</span>()-><span class="fn">paginate</span>(<span class="nu">12</span>);</code></pre>
+
+  <div class="box blue">
+    <strong>Por que eager loading com ->with(['category', 'images'])?</strong>
+    Sem <code>with()</code>, cada card do catálogo faria duas queries extras (uma para a categoria, uma para as imagens). Com 12 equipamentos por página, seriam 25 queries (1 + 12 + 12). Com eager loading, são apenas 3 queries independente do tamanho da página. Este problema é chamado N+1 problem.
+  </div>
+
+  <p>Quando <code>$search</code>, <code>$categoryFilter</code> ou <code>$statusFilter</code> mudam, o método <code>updatingX()</code> é chamado automaticamente pelo Livewire para resetar a paginação para a página 1:</p>
+<pre><code><span class="kw">public function</span> <span class="fn">updatingSearch</span>(): <span class="kw">void</span> { $this-><span class="fn">resetPage</span>(); }
+<span class="kw">public function</span> <span class="fn">updatingCategoryFilter</span>(): <span class="kw">void</span> { $this-><span class="fn">resetPage</span>(); }</code></pre>
+
+  <h3 class="subsection-title">8.2 PurchaseIntentForm — Formulário de Interesse</h3>
+  <p>Componente embutido na página de detalhe do equipamento. Gerencia os estados do formulário de interesse.</p>
+
+  <table>
+    <tr><th>Estado</th><th>O que mostra</th></tr>
+    <tr><td><code>$submitted = true</code></td><td>Mensagem de sucesso verde</td></tr>
+    <tr><td><code>$showForm = false</code> e disponível</td><td>Botão "Tenho Interesse"</td></tr>
+    <tr><td><code>$showForm = true</code></td><td>Formulário com campos de nome, e-mail, telefone, observações</td></tr>
+    <tr><td>Status <code>reserved</code></td><td>Alerta amarelo "reservado para outro"</td></tr>
+    <tr><td>Status <code>sold</code></td><td>Mensagem cinza "já vendido"</td></tr>
+  </table>
+
+  <p>Usa o atributo <code>#[Validate]</code> do Livewire 4 para validação por campo:</p>
+<pre><code><span class="at">#[Validate('required|min:3|max:255')]</span>
+<span class="kw">public string</span> $buyerName = <span class="st">''</span>;
+
+<span class="at">#[Validate('required|email|max:255')]</span>
+<span class="kw">public string</span> $buyerEmail = <span class="st">''</span>;
+
+<span class="at">#[Validate('nullable|max:20')]</span>
+<span class="kw">public string</span> $buyerPhone = <span class="st">''</span>;
+
+<span class="at">#[Validate('nullable|max:1000')]</span>
+<span class="kw">public string</span> $notes = <span class="st">''</span>;</code></pre>
+
+  <h3 class="subsection-title">8.3 Admin\EquipmentManager — CRUD de Equipamentos</h3>
+  <p>O componente mais complexo do sistema. Combina listagem paginada, formulário de criação/edição inline e upload de imagens.</p>
+
+  <p><strong>Traits utilizados:</strong></p>
+  <ul>
+    <li><code>WithPagination</code> — paginação de 15 itens por página</li>
+    <li><code>WithFileUploads</code> — suporte a upload de arquivos com Livewire</li>
+  </ul>
+
+  <p><strong>Principais métodos:</strong></p>
+  <table>
+    <tr><th>Método</th><th>O que faz</th></tr>
+    <tr><td><code>openCreate()</code></td><td>Reseta o formulário e exibe no modo "novo equipamento"</td></tr>
+    <tr><td><code>openEdit(int $id)</code></td><td>Carrega dados do equipamento no formulário, incluindo imagens existentes</td></tr>
+    <tr><td><code>save()</code></td><td>Valida todos os campos, persiste o equipamento e salva as imagens no storage</td></tr>
+    <tr><td><code>deleteImage(int $imageId)</code></td><td>Remove arquivo do disco e o registro do banco</td></tr>
+    <tr><td><code>deactivate(int $id)</code></td><td>Marca o equipamento como 'inactive' (não exclui)</td></tr>
+    <tr><td><code>uniqueSlug()</code></td><td>Gera slug único, adicionando sufixo numérico se necessário</td></tr>
+  </table>
+
+  <p><strong>Geração de slug único:</strong></p>
+<pre><code><span class="kw">private function</span> <span class="fn">uniqueSlug</span>(<span class="kw">string</span> $base, ?<span class="kw">int</span> $excludeId = <span class="kw">null</span>): <span class="kw">string</span> {
+    $slug = $base; $count = <span class="nu">1</span>;
+    <span class="kw">while</span> (
+        <span class="cl">Equipment</span>::<span class="fn">where</span>(<span class="st">'slug'</span>, $slug)
+            -><span class="fn">when</span>($excludeId, <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'id'</span>, <span class="st">'!='</span>, $excludeId))
+            -><span class="fn">exists</span>()
+    ) {
+        $slug = $base . <span class="st">'-'</span> . $count++;
+    }
+    <span class="kw">return</span> $slug;
+}</code></pre>
+
+  <p>Exemplo: nome "Notebook Dell" → slug "notebook-dell". Se já existir: "notebook-dell-1", "notebook-dell-2", etc.</p>
+
+  <p><strong>Salvamento de imagens adicionais:</strong></p>
+<pre><code>$nextOrder = <span class="cl">EquipmentImage</span>::<span class="fn">where</span>(<span class="st">'equipment_id'</span>, $equipment->id)-><span class="fn">max</span>(<span class="st">'order'</span>) ?? -<span class="nu">1</span>;
+
+<span class="kw">foreach</span> ($this->additionalImages <span class="kw">as</span> $index => $image) {
+    $path = $image-><span class="fn">store</span>(<span class="st">'equipment/images'</span>, <span class="st">'public'</span>);  <span class="cm">// salva em storage/app/public</span>
+    <span class="cl">EquipmentImage</span>::<span class="fn">create</span>([
+        <span class="st">'equipment_id'</span> => $equipment->id,
+        <span class="st">'image_path'</span>   => $path,
+        <span class="st">'order'</span>        => $nextOrder + $index + <span class="nu">1</span>,  <span class="cm">// continua após as imagens já existentes</span>
+    ]);
+}</code></pre>
+
+  <h3 class="subsection-title">8.4 Admin\PurchaseIntentList — Gestão de Intenções</h3>
+  <p>Lista todas as intenções de compra com filtro por status e busca por comprador. Permite atualizar o status diretamente na tabela.</p>
+
+  <p>A atualização de status usa o evento nativo <code>wire:change</code> com acesso ao valor do select via JavaScript:</p>
+<pre><code><span class="cm">&lt;!-- No Blade: o Livewire avalia $event.target.value no contexto JavaScript --&gt;</span>
+&lt;select wire:change="<span class="fn">updateStatus</span>({{ $intent->id }}, $event.target.value)"&gt;</code></pre>
+
+  <p>Quando o select muda, o Livewire captura o novo valor e chama o método PHP:</p>
+<pre><code><span class="kw">public function</span> <span class="fn">updateStatus</span>(<span class="kw">int</span> $id, <span class="kw">string</span> $status): <span class="kw">void</span> {
+    <span class="cl">PurchaseIntent</span>::<span class="fn">findOrFail</span>($id)-><span class="fn">update</span>([<span class="st">'status'</span> => $status]);
+    <span class="fn">session</span>()-><span class="fn">flash</span>(<span class="st">'success'</span>, <span class="st">'Status atualizado.'</span>);
+}</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════ S9 ═══════════════════════════════════════ -->
+<div id="s9" class="section page-break">
+  <h2 class="section-title">9. Views e Layout</h2>
+
+  <h3 class="subsection-title">9.1 Layout Base (layouts/app.blade.php)</h3>
+  <p>Todas as páginas herdam deste layout. Ele fornece:</p>
+  <ul>
+    <li><strong>Script inline de dark mode</strong> — executado antes do CSS para evitar flash de tema errado</li>
+    <li><strong>Header</strong> com logo, navegação e botão toggle dark/light</li>
+    <li><strong>Flash messages</strong> — exibe mensagens de sucesso/erro da sessão</li>
+    <li><strong>Diretivas Livewire</strong> — <code>@livewireStyles</code> no head e <code>@livewireScripts</code> antes do <code>&lt;/body&gt;</code></li>
+  </ul>
+
+  <p>A estrutura do layout em Blade usa <code>@yield('content')</code> que as páginas filhas preenchem com <code>@section('content') ... @endsection</code>:</p>
+<pre><code>&lt;!-- layouts/app.blade.php --&gt;
+&lt;body class="bg-gray-50 dark:bg-gray-950"&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;
+        <span class="at">@yield</span>(<span class="st">'content'</span>)   <span class="cm">&lt;!-- conteúdo específico de cada página --&gt;</span>
+    &lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+    <span class="at">@livewireScripts</span>
+&lt;/body&gt;</code></pre>
+
+  <h3 class="subsection-title">9.2 Páginas Públicas</h3>
+
+  <table>
+    <tr><th>Arquivo</th><th>Rota</th><th>Conteúdo</th></tr>
+    <tr><td><code>pages/catalog.blade.php</code></td><td><code>/</code></td><td>Estende o layout e embede <code>&lt;livewire:equipment-catalog /&gt;</code></td></tr>
+    <tr><td><code>pages/equipment-detail.blade.php</code></td><td><code>/equipamentos/{slug}</code></td><td>Layout completo da página de detalhe com carrossel, informações e <code>&lt;livewire:purchase-intent-form :equipment="$equipment" /&gt;</code></td></tr>
+  </table>
+
+  <p>A página de detalhe recebe o model <code>$equipment</code> já com imagens e categoria carregadas pela rota:</p>
+<pre><code><span class="cm">// Calcula a lista completa de imagens (principal + galeria) antes de renderizar</span>
+<span class="at">@php</span>
+    $allImages = <span class="fn">collect</span>();
+    <span class="kw">if</span> ($equipment->main_image_url) { $allImages-><span class="fn">push</span>($equipment->main_image_url); }
+    <span class="kw">foreach</span> ($equipment->images <span class="kw">as</span> $img) { $allImages-><span class="fn">push</span>($img->image_url); }
+<span class="at">@endphp</span></code></pre>
+
+  <h3 class="subsection-title">9.3 Páginas Administrativas</h3>
+
+  <table>
+    <tr><th>Arquivo</th><th>Rota</th><th>Conteúdo</th></tr>
+    <tr><td><code>admin/login.blade.php</code></td><td><code>/admin/login</code></td><td>Formulário de senha com CSRF e mensagem de erro</td></tr>
+    <tr><td><code>admin/equipment.blade.php</code></td><td><code>/admin/equipamentos</code></td><td>Embede <code>&lt;livewire:admin.equipment-manager /&gt;</code></td></tr>
+    <tr><td><code>admin/purchase-intents.blade.php</code></td><td><code>/admin/intencoes-de-compra</code></td><td>Embede <code>&lt;livewire:admin.purchase-intent-list /&gt;</code></td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════ S10 ═══════════════════════════════════════ -->
+<div id="s10" class="section page-break">
+  <h2 class="section-title">10. Funcionalidades Especiais</h2>
+
+  <h3 class="subsection-title">10.1 Carrossel de Imagens (Alpine.js)</h3>
+  <p>Os carrosséis usam Alpine.js, que já vem embutido no Livewire 4. Nenhum pacote extra foi instalado.</p>
+
+  <p><strong>Como funciona no catálogo (cards):</strong></p>
+<pre><code><span class="cm">&lt;!-- PHP gera o array de URLs --&gt;</span>
+<span class="at">@php</span>
+    $cardImages = [];
+    <span class="kw">if</span> ($item->main_image_url) $cardImages[] = $item->main_image_url;
+    <span class="kw">foreach</span> ($item->images <span class="kw">as</span> $img) $cardImages[] = $img->image_url;
+<span class="at">@endphp</span>
+
+<span class="cm">&lt;!-- Alpine.js recebe o array via json_encode() --&gt;</span>
+&lt;div x-data="{ cur: <span class="nu">0</span>, imgs: {{ json_encode($cardImages) }} }"&gt;
+
+    <span class="cm">&lt;!-- x-for itera e x-show controla qual imagem está visível --&gt;</span>
+    &lt;template x-for="(img, i) in imgs" :key="i"&gt;
+        &lt;img :src="img" x-show="cur === i" class="absolute inset-0 w-full h-full object-cover"&gt;
+    &lt;/template&gt;
+
+    <span class="cm">&lt;!-- Botões de navegação só aparecem se há mais de 1 imagem --&gt;</span>
+    &lt;template x-if="imgs.length &gt; 1"&gt;
+        &lt;div&gt;
+            &lt;button @click.prevent="cur = cur === 0 ? imgs.length - 1 : cur - 1"&gt;←&lt;/button&gt;
+            &lt;button @click.prevent="cur = cur === imgs.length - 1 ? 0 : cur + 1"&gt;→&lt;/button&gt;
+            <span class="cm">&lt;!-- Dots indicadores --&gt;</span>
+            &lt;template x-for="(img, i) in imgs"&gt;
+                &lt;button @click="cur = i" :class="cur === i ? 'bg-white' : 'bg-white/40'"&gt;&lt;/button&gt;
+            &lt;/template&gt;
+        &lt;/div&gt;
+    &lt;/template&gt;
+&lt;/div&gt;</code></pre>
+
+  <p>Na <strong>página de detalhes</strong>, o carrossel tem miniaturas clicáveis abaixo da imagem principal:</p>
+<pre><code>&lt;div x-data="{
+    cur: <span class="nu">0</span>, imgs: {{ json_encode($allImages->values()->all()) }},
+    prev() { this.cur = this.cur > <span class="nu">0</span> ? this.cur - <span class="nu">1</span> : this.imgs.length - <span class="nu">1</span> },
+    next() { this.cur = this.cur &lt; this.imgs.length - <span class="nu">1</span> ? this.cur + <span class="nu">1</span> : <span class="nu">0</span> },
+    go(i)  { this.cur = i }
+}"&gt;
+    <span class="cm">&lt;!-- Imagem principal --&gt;</span>
+    &lt;template x-for="(img, i) in imgs"&gt;
+        &lt;img :src="img" x-show="cur === i"&gt;
+    &lt;/template&gt;
+
+    <span class="cm">&lt;!-- Grade de miniaturas abaixo --&gt;</span>
+    &lt;template x-for="(img, i) in imgs"&gt;
+        &lt;button @click="go(i)" :class="cur === i ? 'ring-2 ring-red-600' : 'opacity-60'"&gt;
+            &lt;img :src="img"&gt;
+        &lt;/button&gt;
+    &lt;/template&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3 class="subsection-title">10.2 Modo Escuro (Dark Mode)</h3>
+  <p>Implementado em três partes coordenadas:</p>
+
+  <p><strong>1. Configuração Tailwind CSS 4 (app.css):</strong></p>
+<pre><code><span class="at">@custom-variant</span> dark (&:where(.dark, .dark *));
+<span class="cm">/* Instrui o Tailwind a aplicar dark: quando o ancestral tem classe .dark */</span></code></pre>
+
+  <p><strong>2. Detecção imediata (no &lt;head&gt; do layout):</strong></p>
+<pre><code>&lt;script&gt;
+<span class="cm">// Executa ANTES do CSS para evitar flash de tema errado</span>
+(function () {
+    var stored = localStorage.getItem(<span class="st">'theme'</span>);
+    var prefersDark = window.matchMedia(<span class="st">'(prefers-color-scheme: dark)'</span>).matches;
+    if (stored === <span class="st">'dark'</span> || (!stored && prefersDark)) {
+        document.documentElement.classList.add(<span class="st">'dark'</span>);
+    }
+})();
+&lt;/script&gt;</code></pre>
+
+  <p><strong>3. Toggle interativo (botão no header, JavaScript puro):</strong></p>
+<pre><code>function <span class="fn">toggleDark</span>() {
+    var isDark = document.documentElement.classList.<span class="fn">toggle</span>(<span class="st">'dark'</span>);
+    localStorage.<span class="fn">setItem</span>(<span class="st">'theme'</span>, isDark ? <span class="st">'dark'</span> : <span class="st">'light'</span>);
+    <span class="cm">// Troca ícone sol ↔ lua</span>
+    document.<span class="fn">getElementById</span>(<span class="st">'icon-sun'</span>).classList.<span class="fn">toggle</span>(<span class="st">'hidden'</span>, isDark);
+    document.<span class="fn">getElementById</span>(<span class="st">'icon-moon'</span>).classList.<span class="fn">toggle</span>(<span class="st">'hidden'</span>, !isDark);
+}</code></pre>
+
+  <p>No HTML/Blade, cada elemento tem uma versão dark alternativa:</p>
+<pre><code>&lt;div class="bg-white <span class="at">dark:bg-gray-900</span> border-gray-200 <span class="at">dark:border-gray-700</span>"&gt;
+    &lt;h1 class="text-gray-900 <span class="at">dark:text-gray-100</span>"&gt;...&lt;/h1&gt;
+    &lt;p class="text-gray-500 <span class="at">dark:text-gray-400</span>"&gt;...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3 class="subsection-title">10.3 Upload de Múltiplas Imagens</h3>
+  <p>O <code>EquipmentManager</code> suporta duas propriedades de imagem:</p>
+  <ul>
+    <li><code>$mainImage</code> — única, substitui a imagem principal do equipamento</li>
+    <li><code>$additionalImages = []</code> — array, permite selecionar várias de uma vez</li>
+  </ul>
+
+  <p>No Blade, o input aceita múltiplos arquivos:</p>
+<pre><code>&lt;input type="file" wire:model="additionalImages" accept="image/*" multiple&gt;</code></pre>
+
+  <p>O Livewire armazena os arquivos temporariamente em <code>storage/app/livewire-tmp</code> enquanto o formulário não é submetido. Ao salvar, cada arquivo é movido para <code>storage/app/public/equipment/images/</code>:</p>
+<pre><code>$image-><span class="fn">store</span>(<span class="st">'equipment/images'</span>, <span class="st">'public'</span>);
+<span class="cm">// Retorna: 'equipment/images/{hash}.jpg'</span>
+<span class="cm">// Arquivo salvo em: storage/app/public/equipment/images/{hash}.jpg</span>
+<span class="cm">// URL pública: http://localhost:8000/storage/equipment/images/{hash}.jpg</span></code></pre>
+
+  <p>A deleção de uma imagem existente remove o arquivo do disco e o registro do banco:</p>
+<pre><code><span class="kw">public function</span> <span class="fn">deleteImage</span>(<span class="kw">int</span> $imageId): <span class="kw">void</span> {
+    $image = <span class="cl">EquipmentImage</span>::<span class="fn">findOrFail</span>($imageId);
+    <span class="cl">Storage</span>::<span class="fn">disk</span>(<span class="st">'public'</span>)-><span class="fn">delete</span>($image->image_path); <span class="cm">// remove o arquivo</span>
+    $image-><span class="fn">delete</span>();                                          <span class="cm">// remove o registro</span>
+    <span class="cm">// atualiza a lista em memória no componente</span>
+    $this->existingImages = array_values(
+        array_filter($this->existingImages, <span class="kw">fn</span>($img) => $img[<span class="st">'id'</span>] !== $imageId)
+    );
+}</code></pre>
+
+  <h3 class="subsection-title">10.4 Identidade Visual (Tema Vermelho)</h3>
+  <p>A identidade visual usa vermelho como cor de ação principal. Padrão de cores adotado:</p>
+
+  <table>
+    <tr><th>Elemento</th><th>Classe Tailwind (modo claro)</th><th>Complemento (modo escuro)</th></tr>
+    <tr><td>Botão primário</td><td><code>bg-red-600 hover:bg-red-700</code></td><td><code>dark:bg-red-700 dark:hover:bg-red-600</code></td></tr>
+    <tr><td>Logo / marca</td><td><code>text-red-700</code></td><td><code>dark:text-red-500</code></td></tr>
+    <tr><td>Links e destaques</td><td><code>text-red-600 hover:text-red-800</code></td><td><code>dark:text-red-400</code></td></tr>
+    <tr><td>Focus de inputs</td><td><code>focus:ring-red-500</code></td><td>— (mesma cor)</td></tr>
+    <tr><td>Nav item ativo</td><td><code>bg-red-50 text-red-700</code></td><td><code>dark:bg-red-900/20 dark:text-red-400</code></td></tr>
+    <tr><td>Preço (destaque)</td><td><code>text-red-700</code></td><td><code>dark:text-red-400</code></td></tr>
+    <tr><td>Badge "Disponível"</td><td><code>bg-green-100 text-green-800</code></td><td>Status usa cores semânticas (verde, amarelo, vermelho, cinza)</td></tr>
+    <tr><td>Categoria dos cards</td><td><code>text-red-600</code></td><td><code>dark:text-red-400</code></td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════ S11 ═══════════════════════════════════════ -->
+<div id="s11" class="section page-break">
+  <h2 class="section-title">11. Configuração e Ambiente</h2>
+
+  <h3 class="subsection-title">11.1 Arquivo .env — Variáveis Críticas</h3>
+  <table>
+    <tr><th>Variável</th><th>Valor atual</th><th>Descrição</th></tr>
+    <tr><td><code>APP_NAME</code></td><td>"Vendas Internas Rogga"</td><td>Nome exibido no título do browser</td></tr>
+    <tr><td><code>APP_ENV</code></td><td>local</td><td>Ambiente. Em produção: <code>production</code></td></tr>
+    <tr><td><code>APP_KEY</code></td><td>base64:...</td><td>Chave de criptografia. Não compartilhar.</td></tr>
+    <tr><td><code>APP_DEBUG</code></td><td>true</td><td>Mostrar erros detalhados. Em produção: <code>false</code></td></tr>
+    <tr><td><code>APP_URL</code></td><td>http://localhost:8000</td><td>URL base para links, assets e redirects</td></tr>
+    <tr><td><code>APP_LOCALE</code></td><td>pt_BR</td><td>Localização padrão da aplicação</td></tr>
+    <tr><td><code>DB_CONNECTION</code></td><td>mysql</td><td>Driver do banco de dados</td></tr>
+    <tr><td><code>DB_DATABASE</code></td><td>vendas_internas_rogga</td><td>Nome do banco MySQL</td></tr>
+    <tr><td><code>DB_USERNAME</code></td><td>root</td><td>Usuário MySQL</td></tr>
+    <tr><td><code>DB_PASSWORD</code></td><td>(vazio)</td><td>Senha MySQL</td></tr>
+    <tr><td><code>ADMIN_PASSWORD</code></td><td>rogga@2024</td><td><strong>Senha do painel admin.</strong> Trocar antes de produção!</td></tr>
+    <tr><td><code>SESSION_DRIVER</code></td><td>database</td><td>Sessões armazenadas na tabela <code>sessions</code></td></tr>
+    <tr><td><code>FILESYSTEM_DISK</code></td><td>local</td><td>Disco padrão. Uploads usam explicitamente o disco <code>public</code></td></tr>
+  </table>
+
+  <h3 class="subsection-title">11.2 Configuração Tailwind CSS (app.css)</h3>
+  <p>Em Tailwind CSS 4, não existe arquivo <code>tailwind.config.js</code>. Toda a configuração fica no <code>app.css</code>:</p>
+
+<div class="file-header">📄 <span>resources/css/app.css</span></div>
+<pre><code><span class="at">@import</span> <span class="st">"tailwindcss"</span>;  <span class="cm">/* importa o framework base */</span>
+
+<span class="cm">/* Instrui o Tailwind a escanear estes arquivos para gerar apenas as classes usadas */</span>
+<span class="at">@source</span> <span class="st">"../../vendor/laravel/framework/.../pagination/**"</span>;
+<span class="at">@source</span> <span class="st">"../../storage/framework/views/*.php"</span>;
+<span class="at">@source</span> <span class="st">"../**/*.blade.php"</span>;
+<span class="at">@source</span> <span class="st">"../**/*.js"</span>;
+
+<span class="cm">/* Ativa dark mode por classe .dark em vez de media query do SO */</span>
+<span class="at">@custom-variant</span> dark (&:where(.dark, .dark *));
+
+<span class="at">@theme</span> {
+    <span class="cm">/* Define a fonte padrão do sistema */</span>
+    --font-sans: <span class="st">"Instrument Sans"</span>, ui-sans-serif, system-ui, ...;
+}</code></pre>
+
+  <h3 class="subsection-title">11.3 AppServiceProvider</h3>
+  <p>Ativa a paginação com estilo Tailwind para que os links de próxima/anterior página usem as classes corretas:</p>
+
+<div class="file-header">📄 <span>app/Providers/AppServiceProvider.php</span></div>
+<pre><code><span class="kw">public function</span> <span class="fn">boot</span>(): <span class="kw">void</span> {
+    <span class="cl">Paginator</span>::<span class="fn">useTailwind</span>();
+    <span class="cm">// Sem isso, os links de paginação usariam classes Bootstrap por padrão</span>
+}</code></pre>
+
+  <h3 class="subsection-title">11.4 Storage de Imagens</h3>
+  <p>As imagens são salvas em <code>storage/app/public/equipment/images/</code>. Para que sejam acessíveis via URL, o Laravel cria um symlink:</p>
+<pre><code>php artisan storage:link
+<span class="cm"># Cria: public/storage → storage/app/public</span>
+<span class="cm"># URL:  http://localhost:8000/storage/equipment/images/arquivo.jpg</span></code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════ S12 ═══════════════════════════════════════ -->
+<div id="s12" class="section">
+  <h2 class="section-title">12. Comandos de Operação</h2>
+
+  <h3 class="subsection-title">Setup inicial (primeira vez)</h3>
+  <pre><code>composer install                    # instala dependências PHP
+npm install                         # instala dependências JavaScript
+cp .env.example .env                # cria arquivo de configuração
+php artisan key:generate            # gera chave criptográfica
+php artisan migrate                 # cria as tabelas no banco
+php artisan db:seed                 # popula com dados de exemplo
+php artisan storage:link            # cria symlink para imagens</code></pre>
+
+  <h3 class="subsection-title">Rodar o sistema</h3>
+  <pre><code><span class="cm"># Terminal 1 — servidor PHP</span>
+php artisan serve
+
+<span class="cm"># Terminal 2 — Vite (hot reload, recompila CSS/JS ao salvar)</span>
+npm run dev
+
+<span class="cm"># Alternativa: comando único que inicia tudo</span>
+composer run dev</code></pre>
+
+  <h3 class="subsection-title">Manutenção do banco</h3>
+  <pre><code><span class="cm"># Rodar apenas as migrations novas (acumula, não apaga)</span>
+php artisan migrate
+
+<span class="cm"># Recriar banco do zero e re-popular (apaga todos os dados!)</span>
+php artisan migrate:fresh --seed
+
+<span class="cm"># Rodar apenas um seeder específico</span>
+php artisan db:seed --class=CategorySeeder</code></pre>
+
+  <h3 class="subsection-title">Build para produção</h3>
+  <pre><code>npm run build           # compila e minifica CSS/JS para public/build/
+php artisan config:cache  # cacheia configurações
+php artisan route:cache   # cacheia rotas
+php artisan view:cache    # pré-compila todos os templates Blade</code></pre>
+
+  <h3 class="subsection-title">Limpeza de cache</h3>
+  <pre><code>php artisan config:clear   # limpa cache de config (necessário após editar .env)
+php artisan route:clear    # limpa cache de rotas
+php artisan view:clear     # limpa views compiladas
+php artisan cache:clear    # limpa cache de dados da aplicação</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════ S13 ═══════════════════════════════════════ -->
+<div id="s13" class="section page-break">
+  <h2 class="section-title">13. Evolução Futura</h2>
+
+  <p>O sistema foi construído para o MVP, mas com pontos de extensão claros. Abaixo estão os principais caminhos de evolução e o que já está preparado.</p>
+
+  <h3 class="subsection-title">13.1 Autenticação Completa com Usuários</h3>
+  <p>O MVP usa senha única no <code>.env</code>. Para evoluir:</p>
+  <ul>
+    <li>Instalar Laravel Breeze: <code>composer require laravel/breeze &amp;&amp; php artisan breeze:install</code></li>
+    <li>A tabela <code>users</code> já existe (migration padrão do Laravel)</li>
+    <li>Substituir o middleware <code>AdminAuth</code> pelo middleware <code>auth</code> nativo do Laravel</li>
+    <li>Trocar <code>session('admin_authenticated')</code> por <code>Auth::check()</code></li>
+    <li>As rotas do grupo admin já estão separadas e só precisam trocar o middleware</li>
+  </ul>
+
+  <h3 class="subsection-title">13.2 Notificações por E-mail</h3>
+  <p>Ao receber uma intenção de compra, o sistema poderia enviar e-mail automaticamente para o administrador e uma confirmação para o comprador.</p>
+  <ul>
+    <li>O model <code>PurchaseIntent</code> já tem <code>buyer_email</code> disponível</li>
+    <li>Criar uma Notification (<code>php artisan make:notification NewPurchaseIntent</code>)</li>
+    <li>Disparar no método <code>submit()</code> do <code>PurchaseIntentForm</code></li>
+    <li>Configurar <code>MAIL_*</code> no <code>.env</code></li>
+  </ul>
+
+  <h3 class="subsection-title">13.3 Gerenciamento de Categorias via Admin</h3>
+  <p>As categorias atualmente são gerenciadas apenas via seeder. Para adicionar um CRUD de categorias no painel:</p>
+  <ul>
+    <li>Criar <code>app/Livewire/Admin/CategoryManager.php</code> (seguindo o padrão do EquipmentManager)</li>
+    <li>Criar <code>resources/views/livewire/admin/category-manager.blade.php</code></li>
+    <li>Adicionar rota em <code>routes/web.php</code> dentro do grupo admin</li>
+    <li>A constante <code>CategorySeeder::CATEGORIES</code> serve como referência das categorias oficiais</li>
+  </ul>
+
+  <h3 class="subsection-title">13.4 Validação de Categorias no Frontend</h3>
+  <p>Atualmente a validação de categoria usa <code>'categoryId' => 'required|exists:categories,id'</code>, que é dinâmica (qualquer ID válido do banco é aceito). Para restringir às categorias oficiais, adicionar:</p>
+<pre><code><span class="kw">use</span> <span class="cl">Database\Seeders\CategorySeeder</span>;
+
+<span class="cm">// Busca os IDs das categorias oficiais</span>
+$officialIds = <span class="cl">Category</span>::<span class="fn">whereIn</span>(<span class="st">'name'</span>, <span class="cl">CategorySeeder</span>::<span class="at">CATEGORIES</span>)-><span class="fn">pluck</span>(<span class="st">'id'</span>);
+
+<span class="cm">// Usa na validação</span>
+<span class="st">'categoryId'</span> => [<span class="st">'required'</span>, <span class="cl">Rule</span>::<span class="fn">in</span>($officialIds)]</code></pre>
+
+  <h3 class="subsection-title">13.5 Reordenação de Imagens</h3>
+  <p>O campo <code>order</code> na tabela <code>equipment_images</code> já existe para suportar ordenação. Para implementar arrastar-e-soltar:</p>
+  <ul>
+    <li>Usar Alpine.js com Sortable.js (via CDN) na view de edição</li>
+    <li>Criar método <code>reorderImages(array $order)</code> no <code>EquipmentManager</code></li>
+    <li>Atualizar os valores de <code>order</code> via query de update em lote</li>
+  </ul>
+
+  <h3 class="subsection-title">13.6 Filtro Avançado no Catálogo</h3>
+  <p>O <code>EquipmentCatalog</code> suporta facilmente mais filtros. Basta adicionar propriedades e cláusulas <code>->when()</code> na query:</p>
+<pre><code><span class="kw">public string</span> $priceMin = <span class="st">''</span>;
+<span class="kw">public string</span> $priceMax = <span class="st">''</span>;
+
+<span class="cm">// na query:</span>
+-><span class="fn">when</span>($this->priceMin, <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'price'</span>, <span class="st">'>='</span>, $this->priceMin))
+-><span class="fn">when</span>($this->priceMax, <span class="kw">fn</span>($q) => $q-><span class="fn">where</span>(<span class="st">'price'</span>, <span class="st">'<='</span>, $this->priceMax))</code></pre>
+
+  <h3 class="subsection-title">13.7 Relatórios e Dashboards</h3>
+  <p>Com os dados já estruturados, relatórios simples são viáveis:</p>
+  <ul>
+    <li>Total de equipamentos por status e categoria</li>
+    <li>Volume de intenções de compra por período</li>
+    <li>Taxa de conversão (intenções → aprovadas → concluídas)</li>
+  </ul>
+  <p>Criar um componente Livewire <code>Admin\Dashboard</code> com as queries necessárias.</p>
+
+  <hr>
+
+  <div class="box green">
+    <strong>✅ O sistema MVP está funcional e pronto para uso.</strong>
+    Todas as funcionalidades principais estão implementadas: catálogo público com carrossel, formulário de interesse, painel administrativo protegido por senha, upload de múltiplas imagens, modo escuro e tema vermelho padronizado. O código segue os padrões do Laravel e pode ser evoluído por qualquer desenvolvedor familiarizado com o framework.
+  </div>
+
+  <p style="text-align:center; color:#aaa; font-size:12px; margin-top:48px">
+    Documentação gerada em 20/05/2026 · Vendas Internas Rogga v1.0 MVP<br>
+    Desenvolvido com Laravel 13 · Livewire 4 · Tailwind CSS 4 · Alpine.js 3
+  </p>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
